@@ -1,0 +1,11 @@
+.salary-loading {
+    @apply p-6 text-slate-500 text-sm;
+}
+
+.salary-dashboard {
+    @apply w-full max-w-4xl mx-auto space-y-4 p-2;
+}
+
+.salary-dashboard-title {
+    @apply text-xl font-bold text-slate-800 mb-2;
+}

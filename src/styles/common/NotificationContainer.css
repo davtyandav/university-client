@@ -1,0 +1,51 @@
+.notification-stack {
+    @apply fixed top-24 right-4 z-[9999] flex flex-col gap-3 w-[340px] max-w-[calc(100vw-2rem)];
+    pointer-events: none;
+}
+
+.notification {
+    @apply flex items-start gap-3 bg-white rounded-lg shadow-lg border border-gray-200 border-l-4 p-3;
+    pointer-events: auto;
+    animation: notification-in 0.25s ease-out;
+}
+
+.notification-success {
+    @apply border-l-green-500;
+}
+
+.notification-error {
+    @apply border-l-red-500;
+}
+
+.notification-icon {
+    @apply font-bold text-lg leading-5;
+}
+
+.notification-success .notification-icon,
+.notification-success .notification-description {
+    @apply text-green-600;
+}
+
+.notification-error .notification-icon,
+.notification-error .notification-description {
+    @apply text-red-600;
+}
+
+.notification-description {
+    @apply flex-1 text-sm font-medium break-words;
+}
+
+.notification-close {
+    @apply text-gray-400 hover:text-gray-700 text-xs leading-5;
+}
+
+@keyframes notification-in {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}

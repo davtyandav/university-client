@@ -1,0 +1,23 @@
+.recent-loading {
+    @apply text-sm text-gray-400;
+}
+
+.recent-empty {
+    @apply text-sm text-gray-500;
+}
+
+.recent-list {
+    @apply space-y-2;
+}
+
+.recent-item {
+    @apply flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 text-sm;
+}
+
+.recent-description {
+    @apply font-medium text-gray-800;
+}
+
+.recent-details {
+    @apply text-xs text-gray-400;
+}

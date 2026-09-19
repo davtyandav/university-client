@@ -1,0 +1,23 @@
+.lesson-actions {
+    @apply flex gap-2 mt-2;
+}
+
+.lesson-action {
+    @apply font-medium py-2 px-4 rounded text-sm flex-1;
+}
+
+.lesson-action--complete {
+    @apply bg-green-600 text-white;
+}
+
+.lesson-action--restore {
+    @apply bg-blue-600 text-white;
+}
+
+.lesson-action--cancel {
+    @apply bg-red-600 text-white;
+}
+
+.lesson-action--close {
+    @apply border border-gray-300 text-gray-700;
+}

@@ -1,0 +1,60 @@
+.tuition-table-empty {
+    @apply text-sm text-gray-500;
+}
+
+.tuition-table {
+    @apply overflow-x-auto rounded-xl border border-gray-200 bg-white;
+}
+
+.tuition-table table {
+    @apply w-full text-left border-collapse text-sm text-gray-800;
+}
+
+.tuition-table thead tr {
+    @apply bg-gray-50 uppercase;
+}
+
+.tuition-table th,
+.tuition-table td {
+    @apply py-2 px-3;
+}
+
+.tuition-table tbody {
+    @apply divide-y divide-gray-100;
+}
+
+.tuition-cell--nowrap {
+    @apply whitespace-nowrap;
+}
+
+.tuition-contact {
+    @apply text-xs text-gray-400;
+}
+
+.tuition-sub {
+    @apply text-xs text-gray-500;
+}
+
+.tuition-deadline::first-letter {
+    @apply uppercase;
+}
+
+.tuition-badge {
+    @apply px-2 py-1 rounded-full whitespace-nowrap;
+}
+
+.tuition-badge--overdue {
+    @apply bg-red-100;
+}
+
+.tuition-badge--soon {
+    @apply bg-amber-100;
+}
+
+.tuition-badge--upcoming {
+    @apply bg-green-100;
+}
+
+.tuition-badge--nothing {
+    @apply bg-gray-100;
+}

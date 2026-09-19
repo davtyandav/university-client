@@ -1,0 +1,23 @@
+.student-profile-loading {
+    @apply p-4 text-center text-gray-500;
+}
+
+.student-profile-missing {
+    @apply p-4 text-center text-red-500 font-medium;
+}
+
+.student-profile {
+    @apply w-full space-y-6;
+}
+
+.student-profile-side {
+    @apply space-y-6 lg:col-span-1 lg:sticky lg:top-0;
+}
+
+.student-profile-courses {
+    @apply space-y-6 lg:col-span-2 min-w-0;
+}
+
+.student-profile-edit {
+    @apply mt-5 w-full justify-center;
+}

@@ -1,0 +1,15 @@
+.lesson-status {
+    @apply font-medium;
+}
+
+.lesson-status--notCompleted {
+    @apply text-amber-600;
+}
+
+.lesson-status--cancelled {
+    @apply text-red-600;
+}
+
+.lesson-status--completed {
+    @apply text-green-600;
+}

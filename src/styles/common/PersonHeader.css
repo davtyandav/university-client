@@ -1,0 +1,11 @@
+.person-header {
+    @apply flex items-center gap-4 pb-5 border-b border-gray-100;
+}
+
+.person-header-name {
+    @apply text-xl font-bold text-gray-800;
+}
+
+.person-header-age {
+    @apply text-gray-500 text-sm;
+}

@@ -1,117 +1,84 @@
 import React, {useEffect, useState} from "react";
 import {getRoles, register} from "../../services/api";
-import "../../styles/registration.css"
+import Modal from "../common/Modal";
+import AuthForm from "./AuthForm";
+import useFormFields from "../../hooks/useFormFields";
+import {useTranslation} from "../../i18n/LanguageContext";
+import "../../styles/pages/Register.css";
+
+const EMPTY_FORM = {name: "", lastName: "", email: "", password: "", role: ""};
+const INPUTS = [
+    {name: 'name', type: 'text', placeholder: 'register.firstName'},
+    {name: 'lastName', type: 'text', placeholder: 'register.lastName'},
+    {name: 'email', type: 'email', placeholder: 'common.email'},
+    {name: 'password', type: 'password', placeholder: 'common.password'}
+];
 
 const Register = () => {
-    const [name, setName] = useState("");
-    const [lastName, setLastName] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [selectedRole, setSelectedRole] = useState("");
-
+    const {t, te} = useTranslation();
+    const [form, handleChange, setForm] = useFormFields(EMPTY_FORM);
     const [roles, setRoles] = useState([]);
+    const [isSuccessOpen, setIsSuccessOpen] = useState(false);
 
     useEffect(() => {
-        fetchRoles();
+        getRoles().then(setRoles).catch(error => console.error(error));
     }, []);
-
-    const fetchRoles = () => {
-         getRoles()
-             .then(data => {
-                 setRoles(data);
-            })
-            .catch(error => {
-                console.log(error)
-            })
-    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const registrationData = {
-            name,
-            lastName,
-            email,
-            password,
-            role: selectedRole
-        };
-
-        console.log(registrationData)
         try {
-            await register(registrationData);
+            await register(form);
+            setForm(EMPTY_FORM);
+            setIsSuccessOpen(true);
         } catch (error) {
-            console.error("Ошибка регистрации:", error.response?.status);
-            if (error.response?.status === 403) {
-                alert("У вас нет прав администратора для этого действия!");
-            }
+            console.error("Registration error:", error.response?.status); // the error toast comes from the API layer
         }
     };
 
+    const closeSuccess = () => setIsSuccessOpen(false);
+
     return (
-        <div className="register-wrapper">
-            <form onSubmit={handleSubmit} className="register-form">
-                <h2 className="register-title">Create Account</h2>
-                <p className="register-subtitle">Sign up to start using our platform</p>
-
+        <AuthForm
+            className="register-page"
+            title={t('register.title')}
+            subtitle={t('register.subtitle')}
+            onSubmit={handleSubmit}
+            submitLabel={t('register.submit')}
+            footer={<>{t('register.haveAccount')} <a href="/login" className="auth-link">{t('nav.login')}</a></>}
+            extra={
+                <Modal isOpen={isSuccessOpen} onClose={closeSuccess} width="380px">
+                    <div className="register-success">
+                        <div className="register-success-icon">✅</div>
+                        <h3 className="register-success-title">{t('register.successTitle')}</h3>
+                        <p className="register-success-text">{t('register.success')}</p>
+                        <button className="auth-button" onClick={closeSuccess}>{t('common.ok')}</button>
+                    </div>
+                </Modal>
+            }
+        >
+            {INPUTS.map(({name, type, placeholder}) => (
                 <input
-                    type="text"
-                    placeholder="First Name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    key={name}
+                    type={type}
+                    name={name}
+                    placeholder={t(placeholder)}
+                    value={form[name]}
+                    onChange={handleChange}
                     required
-                    className="register-input"
+                    className="text-input"
                 />
+            ))}
 
-                <input
-                    type="text"
-                    placeholder="Last Name"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    required
-                    className="register-input"
-                />
-
-                <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    className="register-input"
-                />
-
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    className="register-input"
-                />
-
-                <select
-                    value={selectedRole}
-                    onChange={(e) => setSelectedRole(e.target.value)}
-                    required
-                    className="register-input"
-                >
-                    <option value="" disabled>Select your role</option>
-                    {roles.map((role) => (
-                        <option key={role.id} value={role.label}>
-                            {role.value}
-                        </option>
-                    ))}
-                </select>
-
-                <button type="submit" className="register-button">
-                    Register
-                </button>
-
-                <p className="register-footer">
-                    Already have an account? <a href="/login" className="register-link">Login</a>
-                </p>
-            </form>
-        </div>
+            <select name="role" value={form.role} onChange={handleChange} required className="text-input">
+                <option value="" disabled>{t('register.selectRole')}</option>
+                {roles.map((role) => (
+                    <option key={role.id} value={role.label}>
+                        {te('role', role.label) || role.value}
+                    </option>
+                ))}
+            </select>
+        </AuthForm>
     );
 };
 

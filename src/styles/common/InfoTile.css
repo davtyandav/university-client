@@ -1,0 +1,19 @@
+.info-tile {
+    @apply bg-gray-50 rounded-lg border border-gray-100 px-4 py-3;
+}
+
+.info-tile--compact {
+    @apply px-3 py-2;
+}
+
+.info-tile-label {
+    @apply font-medium text-gray-400 uppercase tracking-wider text-[11px] mb-1;
+}
+
+.info-tile--compact .info-tile-label {
+    @apply mb-0;
+}
+
+.info-tile-value--wrap {
+    @apply break-words;
+}

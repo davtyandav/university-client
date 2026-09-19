@@ -1,166 +1,101 @@
-import React, {useEffect, useState} from "react";
-import {getStudentsByLessonDescriptor} from "../../services/api";
+import React, {useState} from "react";
+import {cancelLesson, completeLesson, restoreLesson} from "../../services/api";
 import AttendanceJournal from "./AttendanceJournal";
 import AssignmentList from "./AssignmentList";
-import axios from "axios";
-import "../../styles/lessonsForm.css";
+import AssignmentItem from "./AssignmentItem";
+import NewAssignmentForm from "./NewAssignmentForm";
+import LessonActions from "./LessonActions";
+import useLessonStudents from "../../hooks/useLessonStudents";
+import useLessonAssignments from "../../hooks/useLessonAssignments";
+import {useTranslation} from "../../i18n/LanguageContext";
+import "../../styles/lesson/LessonInfoModal.css";
 
+// params - {descriptorId, lessonId, studentId?}; the lesson can be changed only if onLessonUpdated is given
 const LessonInfoModal = ({onClose, params, initialLessonData, onLessonUpdated}) => {
-    const [students, setStudents] = useState([]);
-    const [loading, setLoading] = useState(true);
-
+    const {t} = useTranslation();
     const [lessonTitle, setLessonTitle] = useState(initialLessonData?.title || "");
-    const [attendanceMap, setAttendanceMap] = useState({});
-    const [assignments, setAssignments] = useState([]);
-    const [newTaskTitle, setNewTaskTitle] = useState("");
-
-    const [activeAssignmentId, setActiveAssignmentId] = useState(null);
-    const [submittedAssignmentIds, setSubmittedAssignmentIds] = useState([]);
-    const [studentComment, setStudentComment] = useState("");
-    const [uploading, setUploading] = useState(false);
 
     const isCompleted = initialLessonData?.completed;
+    const isCancelled = initialLessonData?.cancelled;
     const isMentor = !!onLessonUpdated;
+    const isOpenLesson = !isCompleted && !isCancelled;
 
-    useEffect(() => {
-        if (params) fetchStudents(params.descriptorId, params.lessonId);
-    }, [params]);
-
-    const fetchStudents = (descriptorId, lessonId) => {
-        setLoading(true);
-        getStudentsByLessonDescriptor(descriptorId, lessonId)
-            .then(async (data) => {
-                if (data && data.students) {
-                    setStudents(data.students);
-                    const initialAttendance = {};
-                    data.students.forEach(st => {
-                        initialAttendance[st.id] = st.present;
-                    });
-                    setAttendanceMap(initialAttendance);
-
-                    if (!isMentor && params.studentId) {
-                        try {
-                            const subResponse = await axios.get(`http://localhost:8080/api/v1/submissions/student/${params.studentId}`, {withCredentials: true});
-                            setSubmittedAssignmentIds(subResponse.data.map(sub => sub.assignmentId));
-                        } catch (err) {
-                            console.error("Failed to load assignment submission history:", err);
-                        }
-                    }
-                }
-                setLoading(false);
-            })
-            .catch(() => setLoading(false));
-    };
+    const {students, loading, attendanceMap, toggleAttendance, submittedAssignmentIds, markSubmitted} =
+        useLessonStudents(params, isMentor);
+    const {tasks, addAssignment, removeAssignment, applyGrade, gradedSubmissions, submissionsByAssignment} =
+        useLessonAssignments(params.lessonId, initialLessonData, isMentor);
 
     const handleAttendanceChange = (studentId) => {
         if (isCompleted || !isMentor) return;
-        setAttendanceMap(prev => ({...prev, [studentId]: !prev[studentId]}));
+        toggleAttendance(studentId);
     };
 
-    const handleAddAssignment = () => {
-        if (!newTaskTitle.trim()) return;
-        setAssignments([...assignments, {title: newTaskTitle, description: "", deadline: null}]);
-        setNewTaskTitle("");
-    };
-
-    const handleCompleteLesson = async () => {
-        const presentStudentIds = Object.keys(attendanceMap).filter(id => attendanceMap[id]).map(Number);
+    // sends a change of the lesson and closes the dialog
+    const saveLesson = async (request, errorText) => {
         try {
-            const response = await axios.put(`http://localhost:8080/api/v1/lessons/${params.lessonId}/complete`, {
-                title: lessonTitle,
-                presentStudentIds,
-                assignments
-            }, {withCredentials: true});
-            if (onLessonUpdated) onLessonUpdated(response.data);
+            const updatedLesson = await request();
+            onLessonUpdated?.(updatedLesson);
             onClose();
         } catch (error) {
-            console.error("Error saving lesson data:", error);
+            console.error(errorText, error);
         }
     };
 
-    const handleSubmitSubmission = async (assignmentId) => {
-        if (!studentComment.trim()) return;
-        setUploading(true);
-        try {
-            await axios.post("http://localhost:8080/api/v1/submissions", {
-                assignmentId,
-                studentId: params.studentId,
-                studentComment,
-                fileId: null
-            }, {withCredentials: true});
-            setSubmittedAssignmentIds([...submittedAssignmentIds, assignmentId]);
-            setActiveAssignmentId(null);
-            setStudentComment("");
-            fetchStudents(params.descriptorId, params.lessonId);
-        } catch (error) {
-            console.error("Error submitting assignment:", error);
-        } finally {
-            setUploading(false);
-        }
+    const handleCompleteLesson = () => saveLesson(() => completeLesson(params.lessonId, {
+        title: lessonTitle,
+        attendances: students.map(st => ({studentId: st.id, present: !!attendanceMap[st.id]})),
+        assignments: []
+    }), "Error saving lesson data:");
+
+    // Cancel the lesson or bring a cancelled one back (admin or the course mentor)
+    const handleCancelOrRestore = () => {
+        if (!isCancelled && !window.confirm(t('lesson.confirmCancel'))) return;
+        const change = isCancelled ? restoreLesson : cancelLesson;
+        saveLesson(() => change(params.lessonId), "Error changing lesson status:");
     };
 
     return (
-        <div className="p-4 flex flex-col gap-4 max-h-[80vh] overflow-y-auto">
-            <div className="flex flex-col gap-1">
-                <label className="font-semibold text-sm">Lesson Topic:</label>
+        <div className="lesson-info">
+            <div className="lesson-topic">
+                <label className="strong-text">{t('lesson.topic')}</label>
                 <input
                     type="text"
                     value={lessonTitle}
                     onChange={(e) => setLessonTitle(e.target.value)}
-                    disabled={isCompleted || !isMentor}
-                    className="border p-2 rounded w-full text-sm"
+                    disabled={!isOpenLesson || !isMentor}
+                    className="lesson-topic-input"
                 />
             </div>
 
             <AttendanceJournal
                 loading={loading} students={students} attendanceMap={attendanceMap}
-                handleAttendanceChange={handleAttendanceChange} isCompleted={isCompleted} isMentor={isMentor}
+                onChange={handleAttendanceChange} readOnly={!isOpenLesson || !isMentor}
             />
 
-            <AssignmentList
-                isCompleted={isCompleted} initialLessonData={initialLessonData} assignments={assignments}
-                isMentor={isMentor} params={params} students={students}
-                submittedAssignmentIds={submittedAssignmentIds} activeAssignmentId={activeAssignmentId}
-                setActiveAssignmentId={setActiveAssignmentId}
-                studentComment={studentComment} setStudentComment={setStudentComment} uploading={uploading}
-                handleSubmitSubmission={handleSubmitSubmission}
-            />
-
-            {!isCompleted && isMentor && (
-                <div className="bg-gray-100 p-2 rounded flex flex-col gap-2 border">
-                    <input
-                        type="text"
-                        placeholder="Task title..."
-                        value={newTaskTitle}
-                        onChange={(e) => setNewTaskTitle(e.target.value)}
-                        className="border p-1 text-xs rounded bg-white w-full"
+            <AssignmentList count={tasks.length}>
+                {tasks.map((task) => (
+                    <AssignmentItem
+                        key={task.id}
+                        task={task}
+                        isMentor={isMentor}
+                        studentId={params.studentId}
+                        students={students}
+                        isSent={submittedAssignmentIds.includes(task.id)}
+                        onSubmitted={markSubmitted}
+                        onRemove={removeAssignment}
+                        gradedSubmissions={gradedSubmissions}
+                        submissions={submissionsByAssignment[task.id]}
+                        onGraded={applyGrade}
                     />
-                    <button
-                        type="button"
-                        onClick={handleAddAssignment}
-                        className="bg-blue-600 text-white text-xs px-2 py-1 rounded hover:bg-blue-700 self-end"
-                    >
-                        + Add Task
-                    </button>
-                </div>
-            )}
+                ))}
+            </AssignmentList>
 
-            <div className="flex gap-2 mt-2">
-                {!isCompleted && isMentor && (
-                    <button
-                        onClick={handleCompleteLesson}
-                        className="bg-green-600 text-white font-medium py-2 px-4 rounded text-sm flex-1"
-                    >
-                        Save and Complete
-                    </button>
-                )}
-                <button
-                    onClick={onClose}
-                    className="border border-gray-300 text-gray-700 font-medium py-2 px-4 rounded text-sm flex-1"
-                >
-                    Close
-                </button>
-            </div>
+            {isOpenLesson && isMentor && <NewAssignmentForm onAdd={addAssignment}/>}
+
+            <LessonActions
+                isMentor={isMentor} isCompleted={isCompleted} isCancelled={isCancelled}
+                onComplete={handleCompleteLesson} onCancelOrRestore={handleCancelOrRestore} onClose={onClose}
+            />
         </div>
     );
 };

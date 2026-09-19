@@ -1,0 +1,23 @@
+.mentor-group-header {
+    @apply bg-slate-50/60 px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3;
+}
+
+.mentor-group-person {
+    @apply flex items-center gap-3;
+}
+
+.mentor-group-name {
+    @apply font-bold text-slate-800 text-base;
+}
+
+.mentor-group-email {
+    @apply text-xs text-slate-400 font-medium;
+}
+
+.mentor-group-count {
+    @apply self-start sm:self-center px-2.5 py-1 bg-slate-200/60 rounded-lg;
+}
+
+.mentor-group-courses {
+    @apply p-4 bg-white divide-y divide-slate-100;
+}

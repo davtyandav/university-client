@@ -1,103 +1,78 @@
-import React, {useEffect, useState} from 'react';
-import {getStudentById} from '../../services/api';
-import YearCalendar from "../caledar/YearCalendar";
-import Modal from "../Modal";
+import React, {useCallback, useEffect, useState} from 'react';
+
+import {getStudentByUserId} from '../../services/api';
+import Modal from "../common/Modal";
+import DetailsCard from "../common/DetailsCard";
 import StudentEditModal from "../student/StudentEditModal";
-import LessonInfoModal from "../lesson/LessonInfoModal";
+import StudentCourses from "../student/StudentCourses";
+import Payment from "../payment/Payment";
+import useTuitionProgress from "../../hooks/useTuitionProgress";
+import BirthdayBanner from "../user/BirthdayBanner";
+import {datePart} from "../../services/format";
+import {useTranslation} from "../../i18n/LanguageContext";
+import "../../styles/pages/StudentProfile.css";
 
 const StudentProfile = ({userId}) => {
+    const {t} = useTranslation();
     const [studentData, setStudentData] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [loadingStudent, setLoadingStudent] = useState(true);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-    const [isLessonModalOpen, setIsLessonModalOpen] = useState(false);
-    const [selectedLesson, setSelectedLesson] = useState(null);
+    const {progress, paidStages, refresh: refreshTuition} = useTuitionProgress(userId);
 
-    const loadStudentData = () => {
-        if (userId) {
-            setLoading(true);
-            getStudentById(userId)
-                .then(data => {
-                    setStudentData(data);
-                    setLoading(false);
-                })
-                .catch(err => {
-                    console.error("Error loading student data:", err);
-                    setLoading(false);
-                });
-        }
-    };
-
-    useEffect(() => {
-        loadStudentData();
+    const fetchStudent = useCallback(() => {
+        if (!userId) return;
+        setLoadingStudent(true);
+        getStudentByUserId(userId)
+            .then(setStudentData)
+            .catch(err => console.error("Error loading student profile:", err))
+            .finally(() => setLoadingStudent(false));
     }, [userId]);
 
-    const handleLessonClick = (lesson) => {
-        setSelectedLesson(lesson);
-        setIsLessonModalOpen(true);
-    };
+    useEffect(() => {
+        fetchStudent();
+    }, [fetchStudent]);
 
-    if (loading) return <div className="p-4 text-center text-gray-500">Loading data...</div>;
-    if (!studentData) return <div className="p-4 text-center text-red-500">Student data not found</div>;
+    if (loadingStudent) {
+        return <div className="student-profile-loading">{t('studentProfile.loading')}</div>;
+    }
+
+    if (!studentData) {
+        return <div className="student-profile-missing">{t('studentProfile.notFound')}</div>;
+    }
+
+    const details = [
+        {label: t('common.dateOfBirth'), value: datePart(studentData.birthDate)},
+        {label: `📞 ${t('common.phone')}`, value: studentData.phone},
+        {label: `📍 ${t('common.address')}`, value: studentData.address}
+    ];
+    const closeEditModal = () => setIsEditModalOpen(false);
 
     return (
-        <div className="w-full space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="info-card bg-gray-50 p-4 rounded-xl border border-gray-100 shadow-sm">
-                    <h3 className="text-gray-400 text-sm mb-2 font-medium uppercase">Date of Birth</h3>
-                    <p className="font-semibold text-gray-700">
-                        {studentData.birthDate ? studentData.birthDate.split('T')[0] : "Not specified"}
-                    </p>
+        <div className="student-profile">
+            <BirthdayBanner birthDate={studentData.birthDate} name={studentData.user?.name}/>
+
+            <div className="profile-grid">
+                {/* Left column: personal info + payments */}
+                <div className="student-profile-side">
+                    <DetailsCard items={details} listClassName="student-profile-details strong-text">
+                        <button className="btn-pay student-profile-edit" onClick={() => setIsEditModalOpen(true)}>
+                            {t('studentProfile.editProfile')}
+                        </button>
+                    </DetailsCard>
+
+                    <Payment userId={userId} student={studentData} courses={studentData.mentorLessonPairs || []}
+                             progress={progress} paidStages={paidStages} onPaid={refreshTuition}/>
                 </div>
 
-                <div className="info-card bg-gray-50 p-4 rounded-xl border border-gray-100 shadow-sm">
-                    <h3 className="text-gray-400 text-sm mb-2 font-medium uppercase">Course</h3>
-                    <p className="font-semibold text-gray-700">
-                        {studentData.lessonDescriptor ? studentData.lessonDescriptor.title : "Not assigned"}
-                    </p>
+                {/* Right column: courses */}
+                <div className="student-profile-courses">
+                    <StudentCourses student={studentData} progress={progress} paidStages={paidStages}
+                                    emptyText={t('studentProfile.noInfo')} asStudent/>
                 </div>
             </div>
 
-            <div className="lessons-summary mt-6">
-                <h4 className="font-semibold mb-2">Schedule:</h4>
-                <YearCalendar
-                    year={2026}
-                    lessons={studentData.lessonDescriptor?.lessonInfo?.flatMap(info => info.lessons) || []}
-                    onLessonClick={handleLessonClick}
-                />
-            </div>
-
-            <Modal isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)}>
-                <StudentEditModal student={studentData} onClose={() => setIsEditModalOpen(false)}/>
-            </Modal>
-
-            <Modal isOpen={isLessonModalOpen} onClose={() => setIsLessonModalOpen(false)} width="500px">
-                {selectedLesson && studentData.lessonDescriptor && (
-                    <div className="flex flex-col text-gray-800">
-                        <div className="border-b pb-3 mb-4">
-                            <h2 className="text-xl font-bold text-gray-900">Lesson Information</h2>
-                            <p className="text-sm text-gray-500 mt-1">
-                                Date: <b>{new Date(selectedLesson.data).toLocaleDateString()}</b>
-                            </p>
-                            <p className="text-sm text-gray-500">
-                                Status:{' '}
-                                <span
-                                    className={selectedLesson.completed ? "text-green-600 font-medium" : "text-amber-600 font-medium"}>
-                                    {selectedLesson.completed ? "Completed" : "Not Completed"}
-                                </span>
-                            </p>
-                        </div>
-
-                        <LessonInfoModal
-                            onClose={() => setIsLessonModalOpen(false)}
-                            params={{
-                                descriptorId: studentData.lessonDescriptor?.id,
-                                lessonId: selectedLesson.id,
-                                studentId: studentData.id
-                            }}
-                            initialLessonData={selectedLesson}
-                        />
-                    </div>
-                )}
+            <Modal isOpen={isEditModalOpen} onClose={closeEditModal}>
+                <StudentEditModal student={studentData} onClose={closeEditModal}/>
             </Modal>
         </div>
     );

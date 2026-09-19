@@ -1,0 +1,4 @@
+.navbar {
+    @apply fixed top-20 left-0 !h-[calc(100vh-220px)];
+    @apply w-[200px] bg-slate-800 flex flex-col items-start py-10 gap-6 text-white text-lg shadow-lg z-[1500];
+}

@@ -1,0 +1,7 @@
+.empty-state {
+    @apply flex items-center justify-center p-12 bg-slate-50/50 rounded-2xl border border-dashed border-slate-200;
+}
+
+.empty-state-text {
+    @apply text-slate-400 font-medium;
+}

@@ -1,16 +1,22 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
+import './styles/common.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import {BrowserRouter} from "react-router-dom";
+import {LanguageProvider} from "./i18n/LanguageContext";
+import {NotificationProvider} from "./notifications/NotificationContext";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-      <BrowserRouter>
-          <App />
-      </BrowserRouter>
+      <LanguageProvider>
+          <NotificationProvider>
+              <BrowserRouter>
+                  <App />
+              </BrowserRouter>
+          </NotificationProvider>
+      </LanguageProvider>
   </React.StrictMode>
 );
 

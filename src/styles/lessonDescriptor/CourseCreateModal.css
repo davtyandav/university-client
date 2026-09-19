@@ -1,0 +1,27 @@
+.course-create {
+    @apply flex flex-col gap-4 text-slate-800;
+}
+
+.course-create-title {
+    @apply text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2;
+}
+
+.course-create-hint {
+    @apply text-[11px] text-slate-400 mt-1;
+}
+
+.course-create-field {
+    @apply flex flex-col gap-1.5;
+}
+
+.course-create-input {
+    @apply w-full border border-slate-200 bg-white p-2.5 rounded text-xs focus:outline-none focus:border-slate-400 font-medium transition-colors;
+}
+
+.course-create-error {
+    @apply text-[10px] text-rose-600 font-medium;
+}
+
+.course-create-actions {
+    @apply flex gap-2 justify-end mt-2 pt-3 border-t border-slate-100;
+}

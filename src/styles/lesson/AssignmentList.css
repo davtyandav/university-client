@@ -1,0 +1,19 @@
+.assignment-list {
+    @apply pt-5 mt-4 border-t border-slate-100;
+}
+
+.assignment-list-header {
+    @apply flex items-center justify-between mb-4;
+}
+
+.assignment-list-title {
+    @apply text-sm font-semibold text-slate-800 tracking-tight flex items-center gap-2;
+}
+
+.assignment-count-badge {
+    @apply bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full font-bold;
+}
+
+.assignment-items {
+    @apply flex flex-col gap-4;
+}

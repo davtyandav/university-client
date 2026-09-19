@@ -1,0 +1,11 @@
+.payment-pager {
+    @apply flex items-center justify-between mt-6 pt-4 border-t border-gray-100;
+}
+
+.payment-pager button {
+    @apply px-3 py-1.5 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200 disabled:opacity-50;
+}
+
+.payment-pager span {
+    @apply text-sm text-gray-600;
+}

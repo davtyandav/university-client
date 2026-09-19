@@ -1,63 +1,62 @@
-import React, { useEffect, useState } from 'react';
-import { Navigate, NavLink, Route, Routes } from "react-router-dom";
+import React, {useCallback, useEffect, useState} from 'react';
+import {Navigate, Route, Routes} from "react-router-dom";
 import StudentList from "../student/StudentList";
-import LessonDescriptorsInfo from "../lesson/LessonDescriptorsInfo";
+import LessonDescriptorsInfo from "../lessonDescriptor/LessonDescriptorsInfo";
 import MentorList from "../mentor/MentorList";
-import DescriptorToolbar from "./DescriptorToolbar";
-import { getLessonDescriptors } from "../../services/api";
-import SalaryReportsInfo from "../lesson/SalaryReportsInfo";
-import Footer from "../pages/Footer";
+import DescriptorToolbar from "../toolbar/DescriptorToolbar";
+import {getLessonDescriptors} from "../../services/api";
+import StudentPaymentHistory from "../payment/StudentPaymentHistory";
+import SalaryReportsInfo from "../reports/SalaryReportsInfo";
+import ArchiveList from "../user/ArchiveList";
+import TuitionOverview from "../payment/TuitionOverview";
+import AdminSidebar from "./AdminSidebar";
+import Footer from "./Footer";
+import {useTranslation} from "../../i18n/LanguageContext";
+import "../../styles/pages/Admin.css";
 
 const Admin = () => {
+    const {t} = useTranslation();
     const [lessonsDescriptor, setLessonsDescriptor] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        fetchLessons();
-    }, []);
-
-    const fetchLessons = () => {
+    const fetchLessons = useCallback(() => {
         setLoading(true);
         getLessonDescriptors()
-            .then(data => {
-                setLessonsDescriptor(data);
-                setLoading(false);
-            })
-            .catch(() => setLoading(false));
-    };
+            .then(setLessonsDescriptor)
+            .catch(err => console.error("Error loading lesson descriptors:", err))
+            .finally(() => setLoading(false));
+    }, []);
 
-    if (loading) return <div className="p-5">Загрузка данных админ-панели...</div>;
+    useEffect(() => {
+        fetchLessons();
+    }, [fetchLessons]);
+
+    if (loading) return <div className="admin-loading">{t('admin.loading')}</div>;
 
     return (
-        <div className="w-full h-full flex flex-row">
-            <aside className="navbar">
-                <NavLink to="/admin/students">Students</NavLink>
-                <NavLink to="/admin/mentors">Mentors</NavLink>
-                <NavLink to="/admin/lessonDescriptors">Lesson Descriptors</NavLink>
-                <NavLink to="/admin/salaryReports">Salary Reports</NavLink>
-                <NavLink to="/admin/toolBar">Tool bar</NavLink>
-            </aside>
+        <div className="admin">
+            <AdminSidebar/>
             <section className="panel">
                 <div className="content">
-
-                    <div className="flex-grow w-full">
+                    <div className="admin-page">
                         <Routes>
-                            <Route index element={<Navigate to="students" />} />
-                            <Route path="students" element={<StudentList />} />
-                            <Route path="lessonDescriptors" element={
-                                <LessonDescriptorsInfo descriptors={lessonsDescriptor} onRefresh={fetchLessons} />
-                            } />
-                            <Route path="salaryReports" element={<SalaryReportsInfo />} />
-                            <Route path="mentors" element={<MentorList />} />
+                            <Route index element={<Navigate to="students"/>}/>
+                            <Route path="students" element={<StudentList/>}/>
+                            <Route path="lessonDescriptors"
+                                   element={<LessonDescriptorsInfo descriptors={lessonsDescriptor}/>}/>
+                            <Route path="payments" element={<StudentPaymentHistory/>}/>
+                            <Route path="tuition" element={<TuitionOverview/>}/>
+                            <Route path="salaryReports" element={<SalaryReportsInfo/>}/>
+                            <Route path="mentors" element={<MentorList/>}/>
+                            <Route path="archive" element={<ArchiveList/>}/>
                             <Route path="toolBar" element={
-                                <DescriptorToolbar descriptors={lessonsDescriptor} onRefresh={fetchLessons} />
-                            } />
+                                <DescriptorToolbar descriptors={lessonsDescriptor} onRefresh={fetchLessons}/>
+                            }/>
                         </Routes>
                     </div>
-                    <Footer />
+                    <Footer/>
                 </div>
             </section>
-
         </div>
     );
 };

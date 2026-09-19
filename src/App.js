@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { Routes, Route, NavLink, Navigate, useNavigate, useLocation } from "react-router-dom";
+import React from "react";
+import {Navigate, Route, Routes, useLocation} from "react-router-dom";
 import Home from "./components/pages/Home";
 import Admin from "./components/pages/Admin";
 import Login from "./components/pages/Login";
@@ -7,93 +7,34 @@ import Register from "./components/pages/Register";
 import UserList from "./components/user/UserList";
 import Profile from "./components/pages/Profile";
 import Footer from "./components/pages/Footer";
+import Header from "./components/layout/Header";
+import useSession from "./hooks/useSession";
+import "./styles/App.css";
 
 const App = () => {
-    const navigate = useNavigate();
     const location = useLocation();
-    const [token, setToken] = useState(localStorage.getItem('token'));
-    const [role, setRole] = useState(localStorage.getItem('role'));
-    const [name, setName] = useState(() => localStorage.getItem('userName') || "");
-    const [lastName, setLastName] = useState(() => localStorage.getItem('userLastName') || "");
-
-    const handleLoginSuccess = () => {
-        setToken(localStorage.getItem('token'));
-        setRole(localStorage.getItem('role'));
-        setName(localStorage.getItem('userName'));
-        setLastName(localStorage.getItem('userLastName'));
-    };
-
-    const handleLogout = () => {
-        localStorage.clear();
-        setToken(null);
-        setRole(null);
-        setName(null);
-        setLastName(null);
-        navigate("/login");
-    };
+    const {token, role, name, lastName, refresh, logout} = useSession();
 
     const isAdmin = role === 'ADMIN';
-
-    // Проверяем, находимся ли мы в админке, чтобы скрыть глобальный футер
     const isAdminPage = location.pathname.startsWith('/admin');
-
-    const getInitials = (n, ln) => (n ? n.charAt(0).toUpperCase() : '') + (ln ? ln.charAt(0).toUpperCase() : '');
-    const getRandomColor = (seed) => {
-        const colors = ['#EF4444', '#F59E0B', '#10B981', '#3B82F6', '#6366F1', '#8B5CF6', '#EC4899'];
-        const charCodeSum = seed.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-        return colors[charCodeSum % colors.length];
-    };
 
     return (
         <div className="app-wrapper">
-            <header>
-                <div className="header-left">
-                    <div className="logo">
-                        <img src="/logo.png" alt="Logo" style={{ height: '40px' }} />
-                    </div>
-                    <nav className="header-nav">
-                        <NavLink to="/">Home</NavLink>
-                        {isAdmin && <NavLink to="/admin">Admin Panel</NavLink>}
-                        <NavLink to="/users">Users List</NavLink>
-                    </nav>
-                </div>
-
-                <div className="header-right">
-                    {token ? (
-                        <>
-                            {isAdmin && (
-                                <NavLink to="/register" style={{ marginRight: '15px' }}>Register User</NavLink>
-                            )}
-                            <NavLink to="/profile">
-                                <div
-                                    className="flex items-center justify-center w-10 h-10 rounded-full text-white font-bold text-sm border-2 border-white/20"
-                                    style={{ backgroundColor: getRandomColor(name + lastName) }}
-                                >
-                                    {getInitials(name, lastName)}
-                                </div>
-                            </NavLink>
-                            <button onClick={handleLogout} className="logout-btn">Logout</button>
-                        </>
-                    ) : (
-                        <NavLink to="/login">Login</NavLink>
-                    )}
-                </div>
-            </header>
+            <Header isLoggedIn={!!token} isAdmin={isAdmin} name={name} lastName={lastName} onLogout={logout}/>
 
             <main className="content">
                 <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/login" element={<Login onLoginSuccess={handleLoginSuccess} />} />
-                    <Route path="/register" element={isAdmin ? <Register /> : <Navigate to="/" />} />
-                    <Route path="/profile" element={token ? <Profile /> : <Navigate to="/login" />} />
-                    <Route path="/admin/*" element={isAdmin ? <Admin /> : <Navigate to="/" />} />
-                    <Route path="/users/*" element={<UserList />} />
-                    <Route path="*" element={<Navigate to="/" />} />
+                    <Route path="/" element={<Home/>}/>
+                    <Route path="/login" element={<Login onLoginSuccess={refresh}/>}/>
+                    <Route path="/register" element={isAdmin ? <Register/> : <Navigate to="/"/>}/>
+                    <Route path="/profile" element={token ? <Profile/> : <Navigate to="/login"/>}/>
+                    <Route path="/admin/*" element={isAdmin ? <Admin/> : <Navigate to="/"/>}/>
+                    <Route path="/users/*" element={<UserList/>}/>
+                    <Route path="*" element={<Navigate to="/"/>}/>
                 </Routes>
             </main>
 
-            {/* Рендерим футер везде, кроме админки */}
-            {!isAdminPage && <Footer />}
+            {!isAdminPage && <Footer/>}
         </div>
     );
 };

@@ -1,0 +1,24 @@
+.user-item {
+    @apply flex flex-col items-center justify-center text-center gap-3 p-4 h-full min-h-0 overflow-hidden bg-white border rounded-xl shadow-sm hover:shadow-md hover:bg-gray-50 transition cursor-pointer;
+}
+
+.user-item-info {
+    @apply w-full min-w-0;
+}
+
+.user-item-name {
+    @apply break-words;
+}
+
+.user-item-email,
+.user-item-role {
+    @apply text-xs text-gray-400;
+}
+
+.user-item-email {
+    @apply mt-2 break-all;
+}
+
+.user-item-role {
+    @apply mt-1;
+}

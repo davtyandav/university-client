@@ -1,0 +1,5 @@
+.user-avatar {
+    @apply rounded-full object-cover shrink-0;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+}

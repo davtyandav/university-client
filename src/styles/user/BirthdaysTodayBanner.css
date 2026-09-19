@@ -1,0 +1,15 @@
+.birthdays-today {
+    @apply mx-5 mt-5 items-start;
+}
+
+.birthdays-today-list {
+    @apply flex flex-wrap gap-2 mt-2;
+}
+
+.birthdays-today-person {
+    @apply inline-flex items-center gap-1.5 bg-white/80 border border-amber-200 text-amber-900 text-sm font-medium px-3 py-1 rounded-full;
+}
+
+.birthdays-today-role {
+    @apply text-[10px] uppercase tracking-wide text-amber-600;
+}

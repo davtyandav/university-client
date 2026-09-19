@@ -1,0 +1,15 @@
+header {
+    @apply fixed top-0 left-0 z-[0] h-20 w-full bg-slate-800 text-white flex justify-between items-center p-4 shadow-md;
+}
+
+.header-side {
+    @apply flex items-center gap-6;
+}
+
+.logo img {
+    @apply h-10 w-auto;
+}
+
+.register-nav-link {
+    @apply mr-[15px];
+}

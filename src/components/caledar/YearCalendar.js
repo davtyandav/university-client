@@ -1,41 +1,29 @@
-import React, {useEffect, useState} from "react";
+import React, {useState} from "react";
 import MonthCalendar from "./MonthCalendar";
-import "../../styles/calendar.css";
+import {getMonthNames} from "../../services/format";
+import {useTranslation} from "../../i18n/LanguageContext";
+import "../../styles/caledar/YearCalendar.css";
 
-const YearCalendar = ({year, lessons, onLessonClick}) => {
-    const months = [
-        "January", "February", "March", "April",
-        "May", "June", "July", "August",
-        "September", "October", "November", "December"
-    ];
+const YearCalendar = ({lessons, onLessonClick}) => {
+    const {locale} = useTranslation();
+    const currentYear = new Date().getFullYear();
+    // the current year and every year that has lessons
+    const years = [...new Set([currentYear, ...lessons.map(l => new Date(l.startDate).getFullYear())])].sort();
 
-    const currentMonth = new Date().getMonth();
-
-    const [selectedMonth, setSelectedMonth] = useState(currentMonth);
-
-    const handleMonthChange = (e) => {
-        setSelectedMonth(Number(e.target.value));
-    };
-
-    useEffect(() => {
-        // Оставляем исходную логику
-    }, [year]);
+    const [month, setMonth] = useState(() => new Date().getMonth());
+    const [year, setYear] = useState(currentYear);
 
     return (
         <div className="year-calendar">
-            <select onChange={handleMonthChange} value={selectedMonth}>
-                {months.map((month, index) => (
-                    <option key={index} value={index}>
-                        {month}
-                    </option>
-                ))}
+            <select onChange={(e) => setMonth(Number(e.target.value))} value={month}>
+                {getMonthNames(locale).map((name, index) => <option key={name} value={index}>{name}</option>)}
             </select>
-            <MonthCalendar
-                month={selectedMonth}
-                year={year}
-                lessons={lessons}
-                onLessonClick={onLessonClick}
-            />
+            {years.length > 1 && (
+                <select onChange={(e) => setYear(Number(e.target.value))} value={year}>
+                    {years.map(y => <option key={y} value={y}>{y}</option>)}
+                </select>
+            )}
+            <MonthCalendar month={month} year={year} lessons={lessons} onLessonClick={onLessonClick}/>
         </div>
     );
 };

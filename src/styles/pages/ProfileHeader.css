@@ -1,0 +1,27 @@
+.profile-header {
+    @apply flex items-center gap-6 mb-8 border-b pb-6;
+}
+
+.profile-header--wide {
+    @apply gap-8;
+}
+
+.profile-header-name {
+    @apply text-2xl font-bold text-gray-800;
+}
+
+.profile-header--wide .profile-header-name {
+    @apply text-4xl;
+}
+
+.profile-header-role {
+    @apply inline-block mt-1 px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold uppercase;
+}
+
+.profile-header-email {
+    @apply text-gray-500 mt-1;
+}
+
+.profile-header-button {
+    @apply ml-auto;
+}

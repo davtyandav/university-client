@@ -1,0 +1,15 @@
+.student-course {
+    @apply border border-gray-200 rounded-xl bg-white shadow-sm p-5 flex flex-col gap-4;
+}
+
+.student-course-title {
+    @apply text-lg font-bold text-gray-800;
+}
+
+.student-course-facts {
+    @apply grid grid-cols-2 xl:grid-cols-3 gap-3;
+}
+
+.student-course-calendar {
+    @apply w-full overflow-x-auto rounded-xl border border-gray-200 bg-white p-2 shadow-sm;
+}

@@ -1,0 +1,23 @@
+.stage-tabs {
+    @apply pb-3 mb-3;
+}
+
+.stage-tabs .tab {
+    @apply flex items-center gap-1.5;
+}
+
+.stage-mark--paid {
+    @apply text-green-600;
+}
+
+.stage-mark--soon {
+    @apply text-amber-600;
+}
+
+.stage-mark--overdue {
+    @apply text-red-600;
+}
+
+.stage-tabs .tab--active .stage-mark {
+    @apply text-white;
+}

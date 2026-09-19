@@ -1,0 +1,43 @@
+.lesson-descriptor {
+    @apply bg-white border border-slate-200 rounded overflow-hidden shadow-sm mb-5;
+}
+
+.lesson-descriptor-header {
+    @apply bg-slate-300/60 hover:bg-slate-300/80 p-4 border-b border-slate-300 flex justify-between items-center cursor-pointer transition-all duration-150 rounded-t;
+}
+
+.lesson-descriptor-days {
+    @apply uppercase;
+}
+
+.lesson-descriptor-name {
+    @apply font-bold uppercase text-sm tracking-wide text-slate-800;
+}
+
+.lesson-descriptor h1 {
+    @apply text-base font-bold text-slate-500 m-0;
+}
+
+.descriptor-container {
+    @apply p-4 space-y-4;
+}
+
+.descriptor-container b {
+    @apply text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1;
+}
+
+.descriptor-tuition {
+    @apply my-4;
+}
+
+.descriptor-tuition-title {
+    @apply mb-2;
+}
+
+.descriptor-tuition-error {
+    @apply text-sm text-red-600;
+}
+
+.descriptor-schedule {
+    @apply mt-5;
+}

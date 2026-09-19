@@ -1,0 +1,28 @@
+.course-picker {
+    @apply flex flex-col gap-2 my-2 border p-3 rounded bg-slate-50 max-h-[160px] overflow-y-auto;
+}
+
+.course-picker-title {
+    @apply text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 block;
+}
+
+.course-picker-loading {
+    @apply text-xs text-slate-400 italic;
+}
+
+.course-picker-empty {
+    @apply text-xs text-rose-500 italic;
+}
+
+/* the labels of this form are styled by ".lesson-form label", which wins here */
+.course-picker-item {
+    @apply flex items-center gap-2 mb-2 leading-4 cursor-pointer hover:text-slate-900;
+}
+
+.course-picker-item input {
+    @apply w-3.5 h-3.5 accent-blue-600 rounded;
+}
+
+.course-picker-apply {
+    @apply mt-1 px-4 py-1.5 text-xs font-bold rounded bg-indigo-500 text-white hover:bg-indigo-600 disabled:opacity-50 transition self-start;
+}

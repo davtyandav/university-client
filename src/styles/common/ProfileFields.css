@@ -1,0 +1,12 @@
+.profile-field {
+    @apply flex flex-col;
+}
+
+.profile-field-label {
+    @apply font-medium;
+}
+
+.profile-field input {
+    border-width: 1px;
+    @apply rounded;
+}

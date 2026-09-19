@@ -1,0 +1,11 @@
+.admin-profile {
+    @apply col-span-2 bg-indigo-50 p-4 rounded-xl border border-indigo-100;
+}
+
+.admin-profile-title {
+    @apply text-indigo-800 font-bold mb-1;
+}
+
+.admin-profile-text {
+    @apply text-indigo-600 text-sm;
+}

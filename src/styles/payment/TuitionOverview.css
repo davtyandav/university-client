@@ -1,0 +1,15 @@
+.tuition-overview-header {
+    @apply flex justify-between items-center;
+}
+
+.tuition-overview-title {
+    @apply text-xl font-bold text-gray-800;
+}
+
+.tuition-overview-error {
+    @apply p-4 text-sm text-red-700 bg-red-50 rounded-lg border border-red-200;
+}
+
+.tuition-overview-message {
+    @apply text-gray-500;
+}

@@ -1,0 +1,27 @@
+.payment-badge--pill {
+    @apply px-2.5 py-1 rounded-full;
+}
+
+.payment-badge--square {
+    @apply px-2 py-1 rounded;
+}
+
+.payment-badge--success {
+    @apply bg-green-100;
+}
+
+.payment-badge--pill.payment-badge--pending {
+    @apply bg-yellow-100;
+}
+
+.payment-badge--square.payment-badge--pending {
+    @apply bg-amber-100;
+}
+
+.payment-badge--failed {
+    @apply bg-red-100;
+}
+
+.payment-badge--other {
+    @apply bg-gray-100;
+}

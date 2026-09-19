@@ -1,0 +1,11 @@
+.details-list {
+    @apply space-y-4;
+}
+
+.details-label {
+    @apply text-gray-400 text-sm mb-1 font-medium uppercase;
+}
+
+.details-value--break {
+    @apply break-all;
+}

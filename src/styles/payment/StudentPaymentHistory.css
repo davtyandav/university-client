@@ -1,0 +1,19 @@
+.payment-history {
+    @apply p-6 bg-white rounded-xl shadow-sm border border-gray-200;
+}
+
+.month-tabs {
+    @apply mb-6 pb-4;
+}
+
+.payment-history-error {
+    @apply mb-4 p-4 text-sm text-red-700 bg-red-50 rounded-lg border border-red-200;
+}
+
+.payment-history-loading {
+    @apply flex justify-center items-center py-12 text-gray-500 font-medium;
+}
+
+.payment-history-empty {
+    @apply text-center py-8 text-gray-500;
+}

@@ -1,0 +1,23 @@
+.student-info-card {
+    @apply flex flex-col text-left w-full relative space-y-6;
+}
+
+.student-info-header {
+    @apply gap-5 relative;
+}
+
+.student-info-header .person-header-info {
+    @apply flex flex-col justify-center;
+}
+
+.student-info-header .person-header-name {
+    @apply m-0;
+}
+
+.student-info-header .person-header-age {
+    @apply mt-1 mb-0;
+}
+
+.student-info-courses {
+    @apply lg:col-span-2;
+}

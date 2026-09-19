@@ -1,0 +1,19 @@
+.lesson-dialog {
+    @apply flex flex-col text-gray-800;
+}
+
+.lesson-dialog-header {
+    @apply border-b pb-3 mb-4;
+}
+
+.lesson-dialog-title {
+    @apply text-xl font-bold text-gray-900;
+}
+
+.lesson-dialog-line {
+    @apply text-sm text-gray-500;
+}
+
+.lesson-dialog-date {
+    @apply mt-1;
+}

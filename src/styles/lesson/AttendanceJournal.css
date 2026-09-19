@@ -1,0 +1,31 @@
+.attendance-loading {
+    @apply text-xs text-gray-500;
+}
+
+.attendance-empty {
+    @apply text-xs text-gray-400;
+}
+
+.attendance-list {
+    @apply border rounded p-2 bg-gray-50 flex flex-col gap-2;
+}
+
+.attendance-row {
+    @apply flex items-center justify-between border-b pb-1 last:border-0;
+}
+
+.attendance-name {
+    @apply text-sm;
+}
+
+.attendance-check {
+    @apply flex items-center gap-1 cursor-pointer;
+}
+
+.attendance-check input {
+    @apply w-4 h-4 accent-green-600;
+}
+
+.attendance-state {
+    @apply text-xs text-gray-600;
+}

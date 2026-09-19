@@ -1,0 +1,19 @@
+.salary-result {
+    @apply p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5;
+}
+
+.salary-result-row {
+    @apply flex justify-between text-sm text-gray-600 border-b border-dashed pb-1.5;
+}
+
+.salary-result-total {
+    @apply flex justify-between items-center pt-1;
+}
+
+.salary-result-total-label {
+    @apply text-sm font-bold text-emerald-800;
+}
+
+.salary-result-total-value {
+    @apply text-xl font-black text-emerald-700;
+}

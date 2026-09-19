@@ -1,0 +1,7 @@
+.initials-badge {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm bg-indigo-50 text-indigo-600;
+}
+
+.initials-badge--empty {
+    @apply bg-slate-100 text-slate-500;
+}

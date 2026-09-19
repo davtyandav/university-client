@@ -1,0 +1,11 @@
+.tabs {
+    @apply flex flex-wrap gap-2 border-b border-gray-200;
+}
+
+.tab {
+    @apply px-3 py-1.5 text-sm font-medium rounded-md cursor-pointer transition-colors bg-gray-100 text-gray-700 hover:bg-gray-200;
+}
+
+.tab--active {
+    @apply bg-blue-600 text-white hover:bg-blue-600;
+}

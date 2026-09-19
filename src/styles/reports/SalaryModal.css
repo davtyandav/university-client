@@ -1,0 +1,32 @@
+.salary-modal {
+    @apply p-4 flex flex-col gap-4 text-gray-800;
+}
+
+.salary-title {
+    @apply text-xl font-bold border-b pb-2;
+}
+
+.salary-form {
+    @apply flex flex-col gap-3;
+}
+
+.salary-field {
+    @apply flex flex-col gap-1;
+}
+
+.salary-field input,
+.salary-field select {
+    @apply border p-2 rounded text-sm w-full outline-none focus:ring-2 focus:ring-blue-500;
+}
+
+.salary-calculate {
+    @apply mt-2 bg-emerald-600 py-2 px-4 rounded hover:bg-emerald-700 disabled:opacity-50 transition-colors;
+}
+
+.salary-outcome {
+    @apply mt-4 flex flex-col gap-3;
+}
+
+.salary-save {
+    @apply w-full font-medium text-xs py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-100;
+}

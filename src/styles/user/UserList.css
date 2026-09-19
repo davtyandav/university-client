@@ -1,0 +1,27 @@
+.user-list-page {
+    @apply w-full;
+}
+
+.user-list-scroll {
+    @apply flex-1 min-h-0 overflow-y-auto flex flex-col;
+}
+
+.user-list-search {
+    @apply mx-5 mt-5;
+}
+
+.user-list-panel {
+    @apply p-2 m-2 bg-white shadow-sm rounded flex-1 flex flex-col;
+}
+
+.user-list-grid {
+    @apply grid-rows-2 flex-1 min-h-[480px];
+}
+
+.user-list-empty {
+    @apply p-3 text-center text-gray-500;
+}
+
+.user-list-pagination {
+    @apply shrink-0 bg-white border-t shadow-sm;
+}

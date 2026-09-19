@@ -1,0 +1,20 @@
+.birthday-frame {
+    @apply flex gap-3 px-5 py-4 rounded-2xl border border-amber-200 shadow-sm;
+    background-image: linear-gradient(to right, theme('colors.amber.50'), theme('colors.pink.50'), theme('colors.amber.50'));
+}
+
+.birthday-cake {
+    @apply text-3xl animate-bounce;
+}
+
+.birthday-body {
+    @apply flex-1;
+}
+
+.birthday-title {
+    @apply font-bold text-amber-800 m-0;
+}
+
+.birthday-emoji {
+    @apply text-2xl animate-pulse;
+}
