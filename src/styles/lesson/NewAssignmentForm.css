@@ -1,0 +1,19 @@
+.new-assignment {
+    @apply bg-gray-100 p-2 rounded flex flex-col gap-2 border;
+}
+
+.new-assignment-input {
+    @apply border p-1 text-xs rounded bg-white;
+}
+
+.new-assignment-title {
+    @apply w-full;
+}
+
+.new-assignment-deadline {
+    @apply text-xs text-gray-600 flex items-center gap-2;
+}
+
+.new-assignment-add {
+    @apply bg-blue-600 text-white text-xs px-2 py-1 rounded hover:bg-blue-700 self-end;
+}

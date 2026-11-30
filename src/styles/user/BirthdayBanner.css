@@ -1,0 +1,7 @@
+.birthday-banner {
+    @apply items-center;
+}
+
+.birthday-wish {
+    @apply text-sm text-amber-700/80 m-0;
+}

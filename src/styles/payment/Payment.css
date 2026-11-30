@@ -1,0 +1,7 @@
+.payment-card {
+    @apply bg-gray-50 p-4 rounded-xl border border-gray-100 shadow-sm;
+}
+
+.payment-card-header {
+    @apply flex justify-between items-center mb-3;
+}

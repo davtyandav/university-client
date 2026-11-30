@@ -1,0 +1,43 @@
+.payments-table {
+    @apply overflow-x-auto;
+}
+
+.payments-table table {
+    @apply w-full text-left border-collapse;
+}
+
+.payments-table thead tr {
+    @apply border-b border-gray-200 uppercase;
+}
+
+.payments-table th {
+    @apply pb-3 px-4;
+}
+
+.payments-table tbody {
+    @apply divide-y divide-gray-100 text-sm;
+}
+
+.payments-table tbody tr {
+    @apply hover:bg-gray-50 transition-colors;
+}
+
+.payments-table td {
+    @apply py-3 px-4;
+}
+
+.payment-text {
+    @apply text-gray-800;
+}
+
+.payment-date {
+    @apply text-gray-500;
+}
+
+.payment-contact {
+    @apply text-xs font-normal text-gray-400;
+}
+
+.payment-failure {
+    @apply mt-1 text-xs text-red-600 max-w-[220px];
+}

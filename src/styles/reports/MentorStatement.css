@@ -1,0 +1,27 @@
+.mentor-statement {
+    @apply p-5 flex flex-col gap-4;
+}
+
+.mentor-statement-header {
+    @apply flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-50 pb-3;
+}
+
+.mentor-statement-person {
+    @apply flex items-center gap-3;
+}
+
+.mentor-statement-name {
+    @apply font-bold text-slate-800 text-base;
+}
+
+.mentor-statement-email {
+    @apply text-xs text-slate-400 font-medium;
+}
+
+.mentor-statement-reports {
+    @apply space-y-2;
+}
+
+.mentor-statement-title {
+    @apply text-xs font-bold text-slate-400 uppercase tracking-wider mb-1;
+}

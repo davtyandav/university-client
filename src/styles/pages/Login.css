@@ -1,0 +1,7 @@
+.login-page {
+    @apply min-h-screen;
+}
+
+.login-error {
+    @apply text-[#721c24] bg-[#f8d7da] p-2.5 rounded mb-[15px] text-center text-sm;
+}

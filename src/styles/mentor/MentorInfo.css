@@ -1,0 +1,19 @@
+.mentor-info-card {
+    @apply w-full space-y-6 text-left;
+}
+
+.mentor-info-reports {
+    @apply text-gray-800;
+}
+
+.mentor-info-reports-title {
+    @apply text-xl font-bold mb-4;
+}
+
+.mentor-info-groups {
+    @apply !mt-0;
+}
+
+.mentor-info-empty {
+    @apply p-10 text-center text-gray-400 border-2 border-dashed rounded-2xl;
+}

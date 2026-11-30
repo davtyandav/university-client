@@ -1,0 +1,7 @@
+.lesson-group {
+    @apply space-y-6 mt-8;
+}
+
+.lesson-group h2 {
+    @apply text-xl font-bold text-gray-800 border-b pb-2;
+}

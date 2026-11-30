@@ -1,0 +1,23 @@
+.status-form {
+    @apply space-y-4 text-center;
+}
+
+.status-title {
+    @apply text-xl font-bold;
+}
+
+.status-value--ACTIVE {
+    @apply text-green-600;
+}
+
+.status-value--DISABLE {
+    @apply text-red-600;
+}
+
+.status-value--ARCHIVE {
+    @apply text-gray-600;
+}
+
+.status-warning {
+    @apply text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3;
+}

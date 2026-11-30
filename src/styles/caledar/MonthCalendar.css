@@ -1,0 +1,52 @@
+.month-calendar {
+    @apply flex flex-wrap;
+}
+
+.month-calendar table {
+    @apply w-full border-collapse;
+}
+
+.month-calendar th,
+.month-calendar td {
+    @apply p-[5px] text-center border border-[#ccc] w-10 h-10 relative align-middle;
+}
+
+.month-calendar .weekend {
+    @apply bg-[#e0e0e0];
+}
+
+td.today {
+    @apply border-[5px] border-[yellow];
+}
+
+.cell-content {
+    @apply flex items-center justify-center gap-[5px];
+}
+
+.cell-content .status-icon {
+    @apply text-[25px] font-bold;
+}
+
+.completed .status-icon {
+    @apply text-[green];
+}
+
+.not-completed .status-icon {
+    @apply text-[red];
+}
+
+.cancelled .status-icon {
+    @apply text-[16px] text-slate-500;
+}
+
+.month-calendar .cancelled .lesson-time {
+    @apply line-through;
+}
+
+.month-calendar .clickable {
+    @apply cursor-pointer;
+}
+
+.month-calendar .lesson-time {
+    @apply text-[11px] leading-none font-semibold text-slate-600;
+}

@@ -1,30 +1,46 @@
 import React from 'react';
-import avatar from '../../assets/user.png';
-import {calculateAge} from '../../services/utils';
-import LessonDescriptor from "../pages/LessonDescriptor";
+import PersonHeader from "../common/PersonHeader";
+import MentorDetails from "./MentorDetails";
+import TeachingGroups from "./TeachingGroups";
+import MentorReportsSection from "../reports/MentorReportsSection";
+import BirthdayBanner from "../user/BirthdayBanner";
+import {useTranslation} from "../../i18n/LanguageContext";
+import "../../styles/mentor/MentorInfo.css";
 
+// Full card of a mentor in the admin panel
 const MentorInfo = ({mentorInfo}) => {
+    const {t} = useTranslation();
+
     if (!mentorInfo) return null;
 
     return (
-        <div className="flex flex-col gap-6 ">
-            <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-2xl border border-gray-100">
-                <img src={avatar} alt="avatar" className="w-16 h-16 rounded-full border-2 border-white"/>
-                <div>
-                    <h2 className="text-xl font-bold text-gray-800">
-                        {mentorInfo.user.name} {mentorInfo.user.lastName}
-                    </h2>
-                    <p className="text-gray-500 text-sm">
-                        {calculateAge(mentorInfo.birthDate)}
-                    </p>
+        <div className="mentor-info-card">
+            <PersonHeader person={mentorInfo}/>
+
+            <BirthdayBanner birthDate={mentorInfo.birthDate} name={mentorInfo.user?.name}/>
+
+            <div className="profile-grid">
+                {/* Left column: personal info + reports */}
+                <div className="profile-side">
+                    <MentorDetails mentor={mentorInfo} showEmail/>
+
+                    <div className="soft-card mentor-info-reports">
+                        <h2 className="mentor-info-reports-title">{t('mentorProfile.reportsTitle')}</h2>
+                        <MentorReportsSection mentorId={mentorInfo.id} canDelete={false}/>
+                    </div>
+                </div>
+
+                {/* Right column: teaching groups */}
+                <div className="profile-main">
+                    {/* the column starts level with the left one */}
+                    <TeachingGroups
+                        descriptors={mentorInfo.lessonDescriptors}
+                        emptyText={t('info.noDescriptors')}
+                        emptyClassName="mentor-info-empty"
+                        className="mentor-info-groups"
+                    />
                 </div>
             </div>
-
-            {mentorInfo.lessonDescriptors?.length > 0
-                ? (mentorInfo.lessonDescriptors.map((descriptor) => (<LessonDescriptor descriptor={descriptor}/>)))
-                : (<div className="p-10 text-center text-gray-400 border-2 border-dashed rounded-2xl">
-                    No active lesson descriptors
-                </div>)}
         </div>
     );
 };

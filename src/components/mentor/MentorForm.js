@@ -1,117 +1,90 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {createMentor, getUsersByRole, updateMentor} from '../../services/api';
+import ProfileFields from "../common/ProfileFields";
+import FormActions from "../common/FormActions";
+import FormField from "../common/FormField";
+import useFormFields from "../../hooks/useFormFields";
+import {datePart, fullName} from "../../services/format";
+import {useTranslation} from "../../i18n/LanguageContext";
+import {useNotification} from "../../notifications/NotificationContext";
+import "../../styles/mentor/MentorForm.css";
 
-const MentorForm = ({mentor, onClose, onSuccess}) => {
-    const [formData, setFormData] = useState({
-        userId: '',
-        birthDate: '',
-    });
+const toForm = (mentor) => ({
+    userId: mentor?.user?.id || mentor?.userId || '',
+    birthDate: datePart(mentor?.birthDate) || '',
+    address: mentor?.address || '',
+    phone: mentor?.phone || ''
+});
 
+// Edits a mentor, or creates one from a user with the mentor role if "mentor" is not given
+const MentorForm = ({mentor, onClose}) => {
+    const {t} = useTranslation();
+    const notify = useNotification();
+    const [formData, handleChange, setFormData] = useFormFields(() => toForm(mentor));
     const [availableUsers, setAvailableUsers] = useState([]);
 
     useEffect(() => {
-        const fetchUsers = async () => {
-            try {
-                if (!mentor) {
-                    const users = await getUsersByRole('MENTOR');
-                    setAvailableUsers(users);
-                }
-            } catch (error) {
-                console.error("Error fetching users:", error);
-            }
-        };
-        fetchUsers();
+        if (mentor) return;
+        getUsersByRole('MENTOR')
+            .then(setAvailableUsers)
+            .catch(error => console.error("Error fetching users:", error));
     }, [mentor]);
 
     useEffect(() => {
-        if (mentor) {
-            setFormData({
-                userId: mentor.user?.id || mentor.userId || '',
-                birthDate: mentor.birthDate ? mentor.birthDate.split('T')[0] : '',
-            });
-        } else {
-            setFormData({userId: '', birthDate: ''});
-        }
-    }, [mentor]);
+        setFormData(toForm(mentor));
+    }, [mentor, setFormData]);
 
-    const handleChange = useCallback((e) => {
-        const {name, value} = e.target;
-        setFormData(prevState => ({...prevState, [name]: value}));
-    }, []);
-
-    const handleSubmit = async (e) => {
-        if (e) e.preventDefault();
-
+    const handleSubmit = async () => {
         if (!formData.userId || !formData.birthDate) {
-            alert("Пожалуйста, заполните все поля");
+            notify.error(t('mentorForm.fillAll'));
             return;
         }
 
         const requestData = {
             userId: parseInt(formData.userId),
-            birthDate: formData.birthDate
+            birthDate: formData.birthDate,
+            address: formData.address.trim(),
+            phone: formData.phone.trim()
         };
 
         try {
             if (mentor) {
                 await updateMentor(mentor.id, requestData);
             } else {
-                await createMentor(formData);
+                await createMentor(requestData);
             }
             onClose();
         } catch (error) {
             console.error("Error saving mentor:", error);
-            alert("Не удалось сохранить данные ментора.");
         }
     };
 
     return (
-        <div className="form space-y-4 p-4">
-            <h2 className="text-xl font-bold">{mentor ? 'Edit Mentor' : 'Add Mentor'}</h2>
+        <div className="form person-form">
+            <h2 className="person-form-title">{mentor ? t('mentorForm.editTitle') : t('mentorForm.addTitle')}</h2>
 
-            <div className="flex flex-col">
-                <label className="font-medium">Select Registered User:</label>
+            <FormField label={t('mentorForm.selectUser')} className="profile-field" labelClassName="profile-field-label">
                 <select
                     name="userId"
                     value={formData.userId}
                     onChange={handleChange}
                     required
                     disabled={!!mentor}
-                    className="login-input border p-2 rounded"
+                    className="text-input mentor-form-user"
                 >
                     {mentor ? (
-                        <option value={formData.userId}>
-                            {mentor.user?.name} {mentor.user?.lastName}
-                        </option>
+                        <option value={formData.userId}>{fullName(mentor.user)}</option>
                     ) : (
                         <>
-                            <option value="">-- Choose User --</option>
-                            {availableUsers.map((u) => (
-                                <option key={u.id} value={u.id}>
-                                    {u.name} {u.lastName}
-                                </option>
-                            ))}
+                            <option value="">{t('mentorForm.chooseUser')}</option>
+                            {availableUsers.map(u => <option key={u.id} value={u.id}>{fullName(u)}</option>)}
                         </>
                     )}
                 </select>
-            </div>
+            </FormField>
 
-            <div className="flex flex-col">
-                <label className="font-medium">Birth Date:</label>
-                <input
-                    type="date"
-                    name="birthDate"
-                    value={formData.birthDate}
-                    onChange={handleChange}
-                    className="border p-2 rounded"
-                    required
-                />
-            </div>
-
-            <div className="section-btn">
-                <button className="saveBtn" type="button" onClick={handleSubmit}>Save</button>
-                <button className="cancelBtn" type="button" onClick={onClose}>Cancel</button>
-            </div>
+            <ProfileFields values={formData} onChange={handleChange}/>
+            <FormActions className="form-actions" onSubmit={handleSubmit} onCancel={onClose}/>
         </div>
     );
 };

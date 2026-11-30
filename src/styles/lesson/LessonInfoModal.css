@@ -1,0 +1,11 @@
+.lesson-info {
+    @apply p-4 flex flex-col gap-4 max-h-[80vh] overflow-y-auto;
+}
+
+.lesson-topic {
+    @apply flex flex-col gap-1;
+}
+
+.lesson-topic-input {
+    @apply border p-2 rounded w-full text-sm;
+}

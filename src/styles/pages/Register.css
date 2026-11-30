@@ -1,0 +1,19 @@
+.register-page {
+    @apply w-full h-full overflow-y-auto p-4;
+}
+
+.register-success {
+    @apply text-center text-gray-800;
+}
+
+.register-success-icon {
+    @apply text-5xl mb-3;
+}
+
+.register-success-title {
+    @apply text-lg font-bold mb-2;
+}
+
+.register-success-text {
+    @apply text-sm text-gray-600 mb-5;
+}

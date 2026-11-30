@@ -1,0 +1,15 @@
+.modal-overlay {
+    @apply fixed inset-0 bg-black/60 backdrop-blur-[2px] flex items-center justify-center z-[3000] p-4;
+}
+
+.modal-panel {
+    @apply w-[var(--modal-width,400px)] bg-white rounded border border-slate-200/80 shadow-2xl relative flex flex-col overflow-hidden max-h-[90vh] transition-all;
+}
+
+.modal-close {
+    @apply absolute top-4 right-4 z-10 text-gray-400 hover:text-gray-700 transition-colors text-sm;
+}
+
+.modal-body {
+    @apply p-6 overflow-y-auto;
+}

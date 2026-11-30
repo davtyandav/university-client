@@ -1,0 +1,44 @@
+.card {
+    @apply flex items-center gap-5 p-5 bg-white shadow-sm border rounded-lg hover:shadow-md transition-all duration-200 cursor-pointer;
+}
+
+.card-avatar {
+    @apply w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center;
+}
+
+.card-avatar img {
+    @apply w-full h-full object-cover;
+}
+
+.card-info {
+    @apply flex flex-col flex-1;
+}
+
+.card-name {
+    @apply text-lg font-semibold text-gray-800;
+}
+
+.card-actions {
+    @apply flex flex-wrap justify-center gap-3 mt-4;
+}
+
+.card-status,
+.card-archive {
+    @apply py-1 rounded-full text-xs font-bold transition-all;
+}
+
+.card-status {
+    @apply px-4 bg-red-100 text-red-600 border border-red-500;
+}
+
+.card-status--ACTIVE {
+    @apply bg-green-100 text-green-600 border-green-500;
+}
+
+.card-status--ARCHIVE {
+    @apply bg-gray-200 text-gray-600 border-gray-400;
+}
+
+.card-archive {
+    @apply px-3 bg-white text-gray-500 border border-gray-300 hover:bg-gray-100;
+}

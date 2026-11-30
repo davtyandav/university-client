@@ -1,0 +1,69 @@
+.report-list {
+    @apply flex flex-col gap-2;
+}
+
+.report-list--compact {
+    @apply w-full px-2;
+}
+
+.report-item {
+    @apply flex justify-between items-center bg-slate-50 border rounded-xl;
+}
+
+.report-actions {
+    @apply flex items-center;
+}
+
+.report-total {
+    @apply font-bold text-emerald-700;
+}
+
+.report-delete {
+    @apply bg-rose-50 text-rose-600 hover:bg-rose-100 font-medium py-1 px-2.5 rounded transition border border-rose-100;
+}
+
+/* large: mentor profile */
+.report-list--large .report-item {
+    @apply p-3;
+}
+
+.report-list--large .report-date {
+    @apply text-gray-400;
+}
+
+.report-list--large .report-actions {
+    @apply gap-4;
+}
+
+.report-list--large .report-download {
+    @apply text-xs py-1.5 px-3 rounded-lg;
+}
+
+.report-empty--large {
+    @apply text-sm text-gray-500;
+}
+
+/* compact: admin panel */
+.report-list--compact .report-item {
+    @apply p-2.5 border-slate-100 text-xs;
+}
+
+.report-list--compact .report-date {
+    @apply text-slate-400;
+}
+
+.report-list--compact .report-actions {
+    @apply gap-3;
+}
+
+.report-list--compact .report-total {
+    @apply bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100;
+}
+
+.report-list--compact .report-download {
+    @apply font-medium py-1 px-2.5;
+}
+
+.report-empty--compact {
+    @apply text-xs text-slate-400 italic px-2;
+}

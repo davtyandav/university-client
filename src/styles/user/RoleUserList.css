@@ -1,0 +1,11 @@
+.role-list {
+    @apply w-full;
+}
+
+.role-list-search {
+    @apply mx-5 mt-5;
+}
+
+.role-list-panel {
+    @apply p-2 m-5 bg-white rounded shadow-sm;
+}

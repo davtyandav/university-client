@@ -1,8 +1,9 @@
 import Slider from "./Slider";
+import "../../styles/pages/Home.css";
 
 export default function Home() {
     return (
-        <div className="w-full">
+        <div className="home">
             <Slider/>
         </div>
     );

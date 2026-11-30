@@ -1,92 +1,49 @@
-import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { getUsers } from '../../services/api';
-import SearchInput from '../../customComponents/SearchInput';
-import Pagination from '../../customComponents/Pagination';
-import avatar from '../../assets/user.png';
-import '../../styles/app.css';
+import React, {useEffect, useState} from 'react';
+import {getBirthdaysToday} from '../../services/api';
+import SearchInput from '../common/SearchInput';
+import Pagination from '../common/Pagination';
+import BirthdaysTodayBanner from './BirthdaysTodayBanner';
+import UserListItem from './UserListItem';
+import useUserSearch from '../../hooks/useUserSearch';
+import {useTranslation} from "../../i18n/LanguageContext";
+import "../../styles/user/UserList.css";
 
 const UserList = () => {
-    const [users, setUsers] = useState([]);
-    const [totalPages, setTotalPages] = useState(1);
+    const {t} = useTranslation();
+    const {users, totalPages, page, searchTerm, setPage, setSearchTerm} = useUserSearch();
+    const [birthdayUsers, setBirthdayUsers] = useState([]);
 
-    const [searchParams, setSearchParams] = useSearchParams();
-
-    const currentPage = parseInt(searchParams.get('page')) || 1;
-    const searchTerm = searchParams.get('search') || '';
-
+    // Everyone whose birthday is today (loaded once, independent of paging/search)
     useEffect(() => {
-        const delayDebounceFn = setTimeout(() => {
-            fetchUsersServerSide(currentPage, searchTerm);
-        }, 400);
-
-        return () => clearTimeout(delayDebounceFn);
-    }, [currentPage, searchTerm]);
-
-    const fetchUsersServerSide = (page, search) => {
-        getUsers(page, search)
-            .then(response => {
-                setUsers(response.data || []);
-                setTotalPages(response.totalPages || 1);
-            })
-            .catch(err => console.error("Error loading users from server:", err));
-    };
-
-    const handleSearchChange = (newSearchTerm) => {
-        const newParams = new URLSearchParams(searchParams);
-        if (newSearchTerm) {
-            newParams.set('search', newSearchTerm);
-        } else {
-            newParams.delete('search');
-        }
-        newParams.set('page', '1');
-        setSearchParams(newParams);
-    };
-
-    const handlePageChange = (pageNumber) => {
-        const newParams = new URLSearchParams(searchParams);
-        newParams.set('page', pageNumber.toString());
-        setSearchParams(newParams);
-    };
+        getBirthdaysToday()
+            .then(setBirthdayUsers)
+            .catch(err => console.error("Error loading birthdays:", err));
+    }, []);
 
     return (
-        <div className="w-full">
-            <div className="mx-5 mt-5">
-                <SearchInput
-                    value={searchTerm}
-                    onChange={handleSearchChange}
-                    placeholder="Search by first name, last name, or email..."
-                />
-            </div>
+        <div className="user-list-page">
+            <div className="user-list-scroll">
+                <BirthdaysTodayBanner users={birthdayUsers}/>
 
-            <div className="p-2 m-5 bg-white shadow-sm rounded">
-                <div className="list">
-                    {users.length > 0 ? (
-                        users.map((user) => (
-                            <div key={user.id}
-                                 className="user-card-item flex justify-between items-center p-3 border-b hover:bg-gray-50 cursor-pointer">
-                                <div className="flex items-center gap-3">
-                                    <img src={avatar} alt="u" className="w-10 h-10 rounded-full"/>
-                                    <div>
-                                        <div className="font-medium">{user.name} {user.lastName}</div>
-                                        <div className="text-xs text-gray-400">Email : {user.email} </div>
-                                        <div className="text-xs text-gray-400">Role : {user.role} </div>
-                                    </div>
-                                </div>
-                            </div>
-                        ))
-                    ) : (
-                        <div className="p-3 text-center text-gray-500">
-                            No users found
-                        </div>
-                    )}
+                <div className="user-list-search">
+                    <SearchInput value={searchTerm} onChange={setSearchTerm} placeholder={t('list.searchUsers')}/>
                 </div>
 
-                <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onPageChange={handlePageChange}
-                />
+                <div className="user-list-panel">
+                    {/* Two rows of cards share the free height; pagination below stays pinned above the footer */}
+                    <div className="card-list user-list-grid">
+                        {users.length > 0 ? (
+                            users.map(user => <UserListItem key={user.id} user={user}/>)
+                        ) : (
+                            <div className="user-list-empty">{t('list.noUsers')}</div>
+                        )}
+                    </div>
+                </div>
+            </div>
+
+            {/* Pagination stays pinned at the bottom, outside the scrolling area */}
+            <div className="user-list-pagination">
+                <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage}/>
             </div>
         </div>
     );

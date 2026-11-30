@@ -1,0 +1,35 @@
+.stage-panel {
+    @apply flex flex-col gap-3;
+}
+
+.stage-panel-header {
+    @apply flex flex-wrap justify-between items-baseline gap-2;
+}
+
+.stage-status {
+    @apply rounded-lg border px-3 py-2 text-sm;
+}
+
+.stage-status--paid {
+    @apply bg-green-50 border-green-200 text-green-700;
+}
+
+.stage-status--upcoming {
+    @apply bg-gray-50 border-gray-200 text-gray-600;
+}
+
+.stage-status--soon {
+    @apply bg-amber-50 border-amber-300 text-amber-800;
+}
+
+.stage-status--overdue {
+    @apply bg-red-50 border-red-300 text-red-700;
+}
+
+.stage-dates {
+    @apply grid grid-cols-2 gap-3;
+}
+
+.stage-hint {
+    @apply text-xs text-gray-500;
+}

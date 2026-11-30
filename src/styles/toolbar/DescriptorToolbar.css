@@ -1,0 +1,61 @@
+.toolbar-container {
+    @apply p-[30px] bg-[#f8f9fa] rounded-lg shadow-[0_2px_8px_rgba(0,0,0,0.05)] mt-5;
+}
+
+.toolbar-title {
+    @apply mb-5 text-center;
+}
+
+.toolbar-section {
+    @apply bg-white p-5 rounded-[6px] mb-[15px] border border-[#e9ecef];
+}
+
+.section-title-admin {
+    @apply text-green-900;
+}
+
+.flex-container {
+    @apply flex gap-[15px] items-center flex-wrap;
+}
+
+.toolbar-hint {
+    @apply text-xs text-slate-500 max-w-md;
+}
+
+.toolbar-field {
+    @apply flex items-center gap-2;
+}
+
+.toolbar-select {
+    @apply py-2 px-3 rounded border border-[#ccc] bg-white cursor-pointer focus:outline-none;
+}
+
+.toolbar-label {
+    @apply font-bold;
+}
+
+.toolbar-divider {
+    @apply mb-6 border-b border-gray-200;
+    color: #ccc;
+}
+
+.toolbar-error {
+    @apply text-[#dc3545];
+}
+
+/* Buttons */
+.toolbar-button {
+    @apply px-4 py-2 border-none rounded text-white text-base font-medium cursor-pointer bg-green-500 hover:bg-green-600 transition-all duration-200 ease-in-out;
+}
+
+.toolbar-button--green {
+    @apply bg-[#28a745] hover:bg-[#218838];
+}
+
+.toolbar-button--red {
+    @apply bg-[#dc3545] hover:bg-[#c82333];
+}
+
+.toolbar-button:disabled {
+    @apply opacity-50 cursor-not-allowed bg-[#6c757d] !important;
+}

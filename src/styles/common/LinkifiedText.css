@@ -1,0 +1,6 @@
+/* two classes: the colour must win over the global link styles, also on hover */
+a.linkified-link {
+    color: #2563eb;
+    text-decoration: underline;
+    word-break: break-all;
+}

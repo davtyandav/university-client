@@ -1,0 +1,31 @@
+.course-tuition {
+    @apply bg-white rounded-2xl border border-gray-200 shadow-sm p-5 space-y-3;
+}
+
+.course-tuition-header {
+    @apply flex flex-wrap justify-between items-start gap-3;
+}
+
+.course-tuition-title {
+    @apply font-bold text-gray-800;
+}
+
+.course-tuition-facts {
+    @apply text-xs text-gray-500;
+}
+
+.course-tuition-counts {
+    @apply flex gap-2;
+}
+
+.course-tuition-count {
+    @apply px-2.5 py-1 rounded-lg;
+}
+
+.course-tuition-count--overdue {
+    @apply bg-red-100;
+}
+
+.course-tuition-count--soon {
+    @apply bg-amber-100;
+}

@@ -1,0 +1,11 @@
+.archive-section {
+    @apply p-4 m-5 bg-white rounded shadow-sm;
+}
+
+.archive-title {
+    @apply text-lg font-bold text-gray-800 border-b pb-2;
+}
+
+.archive-cards {
+    @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-4;
+}

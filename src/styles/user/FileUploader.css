@@ -1,0 +1,36 @@
+.photo-uploader {
+    @apply flex flex-col items-center gap-1 shrink-0;
+}
+
+.photo-frame {
+    @apply relative;
+    width: var(--photo-size);
+    height: var(--photo-size);
+}
+
+.photo-image {
+    @apply rounded-full border border-gray-200 bg-white object-cover shadow-sm;
+    width: var(--photo-size);
+    height: var(--photo-size);
+}
+
+.photo-image--uploading {
+    @apply opacity-50;
+}
+
+.photo-button {
+    @apply absolute rounded-full bg-blue-600 text-white flex items-center justify-center border-2 border-white shadow-sm hover:bg-blue-700 disabled:bg-gray-400;
+    width: var(--button-size);
+    height: var(--button-size);
+    bottom: var(--button-offset);
+    right: var(--button-offset);
+    font-size: var(--button-font-size);
+}
+
+.photo-input {
+    @apply hidden;
+}
+
+.photo-error {
+    @apply text-[11px] text-red-500 text-center max-w-[96px];
+}

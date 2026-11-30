@@ -1,62 +1,44 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useEffect} from 'react';
 import {updateStudent} from '../../services/api';
+import ProfileFields from "../common/ProfileFields";
+import FormActions from "../common/FormActions";
+import useFormFields from "../../hooks/useFormFields";
+import {datePart} from "../../services/format";
+import {useTranslation} from "../../i18n/LanguageContext";
+
+const toForm = (student) => ({
+    birthDate: datePart(student?.birthDate) || '',
+    address: student?.address || '',
+    phone: student?.phone || ''
+});
 
 const StudentEditModal = ({student, onClose}) => {
-    const [formData, setFormData] = useState({
-        birthDate: ''
-    });
+    const {t} = useTranslation();
+    const [formData, handleChange, setFormData] = useFormFields(() => toForm(student));
 
     useEffect(() => {
-        if (student) {
-            setFormData({
-                birthDate: student.birthDate ? student.birthDate.split('T')[0] : '',
-            });
-        }
-    }, [student]);
+        setFormData(toForm(student));
+    }, [student, setFormData]);
 
-    const handleChange = useCallback((e) => {
-        const {name, value} = e.target;
-        setFormData(prevState => ({...prevState, [name]: value}));
-    }, []);
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        const requestData = {
-            birthDate: formData.birthDate,
-        };
-
+    const handleSubmit = async () => {
+        if (!student?.id) return;
         try {
-            if (student?.id) {
-                await updateStudent(student.id, requestData);
-                onClose();
-            }
+            await updateStudent(student.id, {
+                birthDate: formData.birthDate,
+                address: formData.address.trim(),
+                phone: formData.phone.trim()
+            });
+            onClose();
         } catch (error) {
-            console.error("Error updating student:", error);
-            alert("Не удалось обновить дату рождения.");
+            console.error("Error updating student:", error); // the error toast comes from the API layer
         }
     };
 
     return (
-        <div className="form space-y-4 p-4">
-            <h2 className="text-xl font-bold">Edit Student Date</h2>
-
-            <div className="flex flex-col">
-                <label className="font-medium">Birth Date:</label>
-                <input
-                    type="date"
-                    name="birthDate"
-                    value={formData.birthDate}
-                    onChange={handleChange}
-                    className="border p-2 rounded"
-                    required
-                />
-            </div>
-
-            <div className="section-btn">
-                <button className="saveBtn" type="button" onClick={handleSubmit}>Save</button>
-                <button className="cancelBtn" type="button" onClick={onClose}>Cancel</button>
-            </div>
+        <div className="form person-form">
+            <h2 className="person-form-title">{t('studentEdit.title')}</h2>
+            <ProfileFields values={formData} onChange={handleChange}/>
+            <FormActions className="form-actions" onSubmit={handleSubmit} onCancel={onClose}/>
         </div>
     );
 };

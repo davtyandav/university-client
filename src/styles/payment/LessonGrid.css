@@ -1,0 +1,27 @@
+.lesson-grid {
+    @apply grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2;
+}
+
+.lesson-cell {
+    @apply rounded-lg border px-2 py-1.5 text-xs;
+}
+
+.lesson-cell--held {
+    @apply bg-green-50 border-green-300 text-green-800;
+}
+
+.lesson-cell--planned {
+    @apply bg-white border-gray-300 text-gray-700;
+}
+
+.lesson-cell--none {
+    @apply bg-gray-50 border-dashed border-gray-200 text-gray-400;
+}
+
+.lesson-cell--last {
+    @apply ring-2 ring-offset-1 ring-gray-500;
+}
+
+.lesson-cell-state {
+    @apply text-[11px];
+}

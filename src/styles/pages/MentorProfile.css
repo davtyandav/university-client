@@ -1,0 +1,27 @@
+.mentor-profile-error {
+    @apply p-5 text-center text-red-500;
+}
+
+.mentor-profile-card {
+    @apply w-full space-y-6;
+}
+
+.mentor-profile-edit {
+    @apply justify-center mt-5 w-full;
+}
+
+.mentor-profile-reports {
+    @apply text-gray-800;
+}
+
+.mentor-profile-reports-header {
+    @apply flex justify-between items-center gap-3 mb-4;
+}
+
+.mentor-profile-reports-title {
+    @apply text-xl font-bold;
+}
+
+.mentor-profile-salary {
+    @apply shrink-0;
+}

@@ -1,0 +1,7 @@
+.payment-dialog {
+    @apply text-gray-800;
+}
+
+.payment-dialog-title {
+    @apply text-xl font-bold text-gray-900 mb-4 border-b pb-2;
+}
